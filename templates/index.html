@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Download Pinterest videos, images, and audio for free. Fast, unlimited, and easy to use Pinterest downloader with no registration required.">
+    <meta name="keywords" content="pinterest downloader, download pinterest video, pinterest image downloader, pinterest to mp3, pinterest video download">
+    <meta property="og:title" content="Pinterest Downloader - Download Videos, Images & Audio">
+    <meta property="og:description" content="Free Pinterest downloader tool. Download unlimited videos, images, and audio from Pinterest with one click.">
+    <meta property="og:type" content="website">
+    <title>Pinterest Downloader - Download Videos, Images & Audio Free</title>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Pinterest Downloader",
+      "description": "Download Pinterest videos, images, and audio for free. Fast, unlimited, and easy to use Pinterest downloader with no registration required.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Unlimited downloads",
+        "Fast processing",
+        "HD quality downloads",
+        "Mobile friendly",
+        "No registration required",
+        "Support for videos, images, and audio"
+      ]
+    }
+    </script>
+    
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .gradient-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(245, 87, 108, 0.4);
+        }
+
+        .gradient-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(245, 87, 108, 0.6);
+        }
+
+        .gradient-button:active {
+            transform: translateY(0);
+        }
+
+        .gradient-button-secondary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(79, 172, 254, 0.4);
+        }
+
+        .gradient-button-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(79, 172, 254, 0.6);
+        }
+
+        .gradient-button-success {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            border: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(67, 233, 123, 0.4);
+        }
+
+        .gradient-button-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(67, 233, 123, 0.6);
+        }
+
+        .input-field {
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #f5576c;
+            box-shadow: 0 0 0 3px rgba(245, 87, 108, 0.1);
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .icon-circle {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid white;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .5;
+            }
+        }
+
+        .format-option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .format-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #f5576c;
+        }
+
+        .format-option.selected {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-color: #f5576c;
+        }
+
+        .nav-header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: white;
+            padding: 0.5rem;
+        }
+
+        .step-icon {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.5);
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1.5rem;
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+            padding: 0 1.5rem 1.25rem 1.5rem;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .faq-icon.active {
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 768px) {
+            .feature-card {
+                padding: 1.5rem;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                gap: 0.5rem;
+                padding-top: 1rem;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hamburger {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-header sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between flex-wrap">
+                <a href="/" class="flex items-center gap-2">
+                    <i class="fab fa-pinterest text-3xl text-white"></i>
+                    <span class="text-2xl font-bold text-white">Pinterest<span class="logo-text">Downloader</span></span>
+                </a>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="nav-links flex items-center gap-2" id="navLinks">
+                    <a href="/" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                    <a href="/about" class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+                    <a href="/contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a>
+                    <a href="/privacy" class="nav-link"><i class="fas fa-shield-alt"></i> Privacy</a>
+                    <a href="/terms" class="nav-link"><i class="fas fa-file-contract"></i> Terms</a>
+                    <a href="/dmca" class="nav-link"><i class="fas fa-copyright"></i> DMCA</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="min-h-screen py-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <header class="text-center mb-12 mt-8">
+                <h1 class="text-5xl md:text-6xl font-bold mb-4 drop-shadow-lg">
+                    <i class="fab fa-pinterest text-white"></i> Pinterest Downloader
+                </h1>
+                <p class="text-xl md:text-2xl text-white opacity-90">Download Videos, Images & Audio - Fast, Free & Unlimited</p>
+            </header>
+
+            <div class="gradient-card rounded-3xl p-8 mb-8">
+                <div class="mb-6">
+                    <label class="block text-white text-lg font-semibold mb-3">
+                        <i class="fas fa-link"></i> Enter Pinterest URL
+                    </label>
+                    <input 
+                        type="text" 
+                        id="urlInput" 
+                        placeholder="https://www.pinterest.com/pin/..." 
+                        class="input-field w-full px-6 py-4 rounded-xl text-lg"
+                    >
+                </div>
+
+                <button 
+                    onclick="getVideoInfo()" 
+                    id="fetchBtn"
+                    class="gradient-button w-full py-4 rounded-xl text-lg font-bold"
+                >
+                    <i class="fas fa-search"></i> Get Media Info
+                </button>
+            </div>
+
+            <div id="loader" class="hidden text-center py-8">
+                <div class="spinner mx-auto mb-4"></div>
+                <p class="text-white text-xl">Processing your request...</p>
+            </div>
+
+            <div id="errorMsg" class="hidden gradient-card rounded-2xl p-6 mb-8 bg-red-500 bg-opacity-20 border-red-500">
+                <i class="fas fa-exclamation-circle"></i> <span id="errorText"></span>
+            </div>
+
+            <div id="mediaInfo" class="hidden gradient-card rounded-3xl p-8 mb-8">
+                <div class="grid md:grid-cols-3 gap-6 mb-6">
+                    <div class="md:col-span-1">
+                        <img id="thumbnail" src="" alt="Thumbnail" class="w-full rounded-2xl shadow-lg">
+                    </div>
+                    <div class="md:col-span-2">
+                        <h2 id="mediaTitle" class="text-2xl font-bold mb-4 text-white"></h2>
+                        <p class="text-white opacity-80 mb-4">
+                            <i class="fas fa-clock"></i> Duration: <span id="duration"></span>
+                        </p>
+
+                        <div id="formatsContainer" class="mb-6">
+                            <h3 class="text-xl font-bold mb-3 text-white">Select Quality:</h3>
+                            <div id="formatsList" class="space-y-2"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <button onclick="downloadMedia('video')" class="gradient-button py-3 px-6 rounded-xl">
+                                <i class="fas fa-video"></i> Download Video
+                            </button>
+                            <button onclick="downloadMedia('audio')" class="gradient-button-secondary py-3 px-6 rounded-xl">
+                                <i class="fas fa-music"></i> Download Audio
+                            </button>
+                            <button onclick="downloadMedia('image')" class="gradient-button-success py-3 px-6 rounded-xl">
+                                <i class="fas fa-image"></i> Download Image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="feature-card text-center">
+                    <div class="icon-circle">
+                        <i class="fas fa-infinity text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Unlimited Downloads</h3>
+                    <p class="text-white opacity-80">Download as many videos and images as you want</p>
+                </div>
+
+                <div class="feature-card text-center">
+                    <div class="icon-circle">
+                        <i class="fas fa-bolt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Lightning Fast</h3>
+                    <p class="text-white opacity-80">Quick processing and download speeds</p>
+                </div>
+
+                <div class="feature-card text-center">
+                    <div class="icon-circle">
+                        <i class="fas fa-hd-video text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">HD Quality</h3>
+                    <p class="text-white opacity-80">Download videos in high definition quality</p>
+                </div>
+
+                <div class="feature-card text-center">
+                    <div class="icon-circle">
+                        <i class="fas fa-mobile-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Mobile Friendly</h3>
+                    <p class="text-white opacity-80">Works perfectly on all devices</p>
+                </div>
+            </div>
+
+            <div class="gradient-card rounded-3xl p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-8 text-center">
+                    <i class="fas fa-download"></i> How to Download Pinterest Videos in 3 Simple Steps
+                </h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="step-icon">
+                            <i class="fas fa-copy text-5xl text-white"></i>
+                        </div>
+                        <div class="bg-pink-500 bg-opacity-20 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 font-bold text-2xl">1</div>
+                        <h3 class="text-xl font-bold mb-3">Copy Video URL</h3>
+                        <p class="text-white opacity-90 leading-relaxed">Go to Pinterest and find the video you want to download. Copy the video URL from your browser's address bar or use the share button</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="step-icon">
+                            <i class="fas fa-paste text-5xl text-white"></i>
+                        </div>
+                        <div class="bg-pink-500 bg-opacity-20 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 font-bold text-2xl">2</div>
+                        <h3 class="text-xl font-bold mb-3">Paste The Link</h3>
+                        <p class="text-white opacity-90 leading-relaxed">Paste the copied URL into the input field above and click the "Get Media Info" button to fetch the video details</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="step-icon">
+                            <i class="fas fa-download text-5xl text-white"></i>
+                        </div>
+                        <div class="bg-pink-500 bg-opacity-20 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 font-bold text-2xl">3</div>
+                        <h3 class="text-xl font-bold mb-3">Download Video</h3>
+                        <p class="text-white opacity-90 leading-relaxed">Select your preferred quality and format (video, audio, or image), then click the download button to save it to your device</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gradient-card rounded-3xl p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-center">
+                    <i class="fas fa-question-circle"></i> Frequently Asked Questions (FAQ)
+                </h2>
+                <div class="space-y-3">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>What is Pinterest Downloader?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-white opacity-90">Pinterest Downloader is a free online tool that allows you to download videos, images, and audio from Pinterest. Simply paste the Pinterest URL and download your content in various formats and quality levels.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>How do I use the Pinterest video downloader?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-white opacity-90">Copy the Pinterest video URL, paste it into the input field above, click "Get Media Info", and then choose your preferred format (video, audio, or image) to download.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Do I need to register or create an account?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-white opacity-90">No! Our service is completely free and doesn't require any registration, sign-up, or account creation. Just paste the URL and download.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Which devices are compatible with this downloader?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-white opacity-90">Our downloader works on all devices including computers (Windows, Mac, Linux), smartphones (Android, iPhone), and tablets. It's fully mobile-responsive and works on any browser.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Is there a limit to how many videos I can download?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-white opacity-90">No! You can download unlimited Pinterest videos, images, and audio files. There are no daily limits or restrictions on the number of downloads.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>What formats are available for downloading?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-white opacity-90">You can download Pinterest content in multiple formats: MP4 (video in various quality levels from SD to HD), MP3 (audio only), and original image formats (JPG, PNG). Choose the format that best suits your needs.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Is it safe to use this Pinterest downloader?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-white opacity-90">Yes! Our website is completely safe and secure. We don't collect personal information, store downloaded files, or install any software on your device. All downloads are processed securely.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Can I download private Pinterest videos?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-white opacity-90">No, you can only download publicly available Pinterest content. Private or restricted videos cannot be downloaded as they require authentication.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>What should I do if the download isn't working?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-white opacity-90">Make sure you've copied the correct Pinterest URL. Try refreshing the page and attempting the download again. If the problem persists, the video might be private or unavailable. You can also contact us through the Contact page for assistance.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Are there any copyright restrictions?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-white opacity-90">Downloaded content is for personal use only. You must respect copyright laws and not redistribute or use content for commercial purposes without proper authorization from the content owner.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="text-center text-white opacity-75 py-8">
+                <p class="text-lg">
+                    <i class="fas fa-heart"></i> Made with love for Pinterest users
+                </p>
+                <p class="text-sm mt-2">Download Pinterest videos, images, and audio for free - No registration required</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        let currentUrl = '';
+        let selectedFormatId = null;
+
+        function showLoader() {
+            document.getElementById('loader').classList.remove('hidden');
+            document.getElementById('mediaInfo').classList.add('hidden');
+            document.getElementById('errorMsg').classList.add('hidden');
+        }
+
+        function hideLoader() {
+            document.getElementById('loader').classList.add('hidden');
+        }
+
+        function showDownloadStatus(message, isSuccess = false) {
+            document.getElementById('errorText').textContent = message;
+            document.getElementById('errorMsg').classList.remove('hidden');
+            
+            if (isSuccess) {
+                document.getElementById('errorMsg').classList.remove('bg-red-500', 'bg-opacity-20', 'border-red-500');
+                document.getElementById('errorMsg').classList.add('bg-green-500', 'bg-opacity-20', 'border-green-500');
+            } else {
+                document.getElementById('errorMsg').classList.remove('bg-green-500', 'bg-opacity-20', 'border-green-500');
+                document.getElementById('errorMsg').classList.add('bg-red-500', 'bg-opacity-20', 'border-red-500');
+            }
+        }
+
+        function showError(message) {
+            showDownloadStatus(message, false);
+            hideLoader();
+        }
+
+        function formatDuration(seconds) {
+            if (!seconds) return 'N/A';
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${minutes}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function formatFileSize(bytes) {
+            if (!bytes) return 'N/A';
+            const mb = (bytes / (1024 * 1024)).toFixed(2);
+            return `${mb} MB`;
+        }
+
+        async function getVideoInfo() {
+            const url = document.getElementById('urlInput').value.trim();
+            
+            if (!url) {
+                showError('Please enter a Pinterest URL');
+                return;
+            }
+
+            currentUrl = url;
+            showLoader();
+
+            try {
+                const response = await fetch('/api/info', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ url: url })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Failed to fetch video info');
+                }
+
+                hideLoader();
+                displayMediaInfo(data);
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+
+        function displayMediaInfo(data) {
+            document.getElementById('mediaTitle').textContent = data.title;
+            document.getElementById('thumbnail').src = data.thumbnail || 'https://via.placeholder.com/400x300?text=No+Thumbnail';
+            document.getElementById('duration').textContent = formatDuration(data.duration);
+
+            const formatsList = document.getElementById('formatsList');
+            formatsList.innerHTML = '';
+
+            if (data.formats && data.formats.length > 0) {
+                data.formats.forEach((format, index) => {
+                    const formatDiv = document.createElement('div');
+                    formatDiv.className = 'format-option' + (index === 0 ? ' selected' : '');
+                    formatDiv.onclick = () => selectFormat(format.format_id, formatDiv);
+                    formatDiv.innerHTML = `
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold">${format.quality} (${format.ext})</span>
+                            <span>${formatFileSize(format.filesize)}</span>
+                        </div>
+                    `;
+                    formatsList.appendChild(formatDiv);
+
+                    if (index === 0) {
+                        selectedFormatId = format.format_id;
+                    }
+                });
+                document.getElementById('formatsContainer').classList.remove('hidden');
+            } else {
+                document.getElementById('formatsContainer').classList.add('hidden');
+            }
+
+            document.getElementById('mediaInfo').classList.remove('hidden');
+        }
+
+        function selectFormat(formatId, element) {
+            document.querySelectorAll('.format-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedFormatId = formatId;
+        }
+
+        async function downloadMedia(type) {
+            if (!currentUrl) {
+                showError('Please get media info first');
+                return;
+            }
+
+            showDownloadStatus('Preparing your download...', true);
+
+            try {
+                const response = await fetch('/api/download', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        url: currentUrl,
+                        type: type,
+                        format_id: type === 'video' ? selectedFormatId : null
+                    })
+                });
+
+                if (!response.ok) {
+                    const data = await response.json();
+                    throw new Error(data.error || 'Download failed');
+                }
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                
+                const contentDisposition = response.headers.get('Content-Disposition');
+                let filename = 'download';
+                if (contentDisposition) {
+                    const filenameMatch = contentDisposition.match(/filename="?(.+)"?/);
+                    if (filenameMatch) {
+                        filename = filenameMatch[1];
+                    }
+                }
+                
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+
+                showDownloadStatus('✅ Download completed successfully!', true);
+                
+                setTimeout(() => {
+                    document.getElementById('errorMsg').classList.add('hidden');
+                    document.getElementById('errorMsg').classList.remove('bg-green-500', 'bg-opacity-20', 'border-green-500');
+                    document.getElementById('errorMsg').classList.add('bg-red-500', 'bg-opacity-20', 'border-red-500');
+                }, 5000);
+
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+
+        document.getElementById('urlInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                getVideoInfo();
+            }
+        });
+
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+            
+            answer.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                const navLinks = document.getElementById('navLinks');
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
